@@ -1,0 +1,3 @@
+{"sessionId":"3c3ac0","runId":"run-1","hypothesisId":"H2","location":"MinibankApplication.java:14","message":"Application main entered","data":{"phase":"beforeSpringRun"},"timestamp":1777494133530}
+{"sessionId":"3c3ac0","runId":"run-1","hypothesisId":"H2","location":"MinibankApplication.java:14","message":"Application main entered","data":{"phase":"beforeSpringRun"},"timestamp":1777494133920}
+{"sessionId":"3c3ac0","runId":"run-1","hypothesisId":"H3","location":"AdminBootstrapConfig.java:34","message":"Admin bootstrap runner entered","data":{"adminUsername":"admin"},"timestamp":1777494147270}

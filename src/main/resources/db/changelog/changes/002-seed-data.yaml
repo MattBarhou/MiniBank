@@ -1,0 +1,267 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-seed-core-data
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: MARK_RAN
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM users WHERE username IN ('alice.customer', 'bob.customer')
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 1001
+              - column:
+                  name: username
+                  value: alice.customer
+              - column:
+                  name: email
+                  value: alice.customer@minibank.local
+              - column:
+                  name: password_hash
+                  value: $2a$10$7EqJtq98hPqEX7fNZaFWoO5aR6fQ671O5jM90oCbGyF/F7fs/3GzG
+              - column:
+                  name: enabled
+                  valueBoolean: true
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 1002
+              - column:
+                  name: username
+                  value: bob.customer
+              - column:
+                  name: email
+                  value: bob.customer@minibank.local
+              - column:
+                  name: password_hash
+                  value: $2a$10$7EqJtq98hPqEX7fNZaFWoO5aR6fQ671O5jM90oCbGyF/F7fs/3GzG
+              - column:
+                  name: enabled
+                  valueBoolean: true
+
+        - sql:
+            sql: |
+              INSERT INTO user_roles(user_id, role_id)
+              SELECT 1001, id FROM roles WHERE name = 'CUSTOMER';
+        - sql:
+            sql: |
+              INSERT INTO user_roles(user_id, role_id)
+              SELECT 1002, id FROM roles WHERE name = 'CUSTOMER';
+
+        - insert:
+            tableName: accounts
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 2001
+              - column:
+                  name: owner_id
+                  valueNumeric: 1001
+              - column:
+                  name: account_number
+                  value: MB00000000000000000001
+              - column:
+                  name: account_type
+                  value: CHEQUING
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: balance
+                  valueNumeric: 15250.75
+              - column:
+                  name: currency
+                  value: CAD
+        - insert:
+            tableName: accounts
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 2002
+              - column:
+                  name: owner_id
+                  valueNumeric: 1001
+              - column:
+                  name: account_number
+                  value: MB00000000000000000002
+              - column:
+                  name: account_type
+                  value: SAVINGS
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: balance
+                  valueNumeric: 24500.00
+              - column:
+                  name: currency
+                  value: CAD
+        - insert:
+            tableName: accounts
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 2003
+              - column:
+                  name: owner_id
+                  valueNumeric: 1002
+              - column:
+                  name: account_number
+                  value: MB00000000000000000003
+              - column:
+                  name: account_type
+                  value: CHEQUING
+              - column:
+                  name: status
+                  value: ACTIVE
+              - column:
+                  name: balance
+                  valueNumeric: 3860.40
+              - column:
+                  name: currency
+                  value: CAD
+
+        - insert:
+            tableName: transactions
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 3001
+              - column:
+                  name: source_account_id
+                  valueNumeric: 2001
+              - column:
+                  name: destination_account_id
+                  valueNumeric: 2003
+              - column:
+                  name: amount
+                  valueNumeric: 120.25
+              - column:
+                  name: transaction_type
+                  value: TRANSFER
+              - column:
+                  name: status
+                  value: COMPLETED
+              - column:
+                  name: description
+                  value: Monthly shared utilities
+        - insert:
+            tableName: transactions
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 3002
+              - column:
+                  name: source_account_id
+                  valueNumeric: 2001
+              - column:
+                  name: destination_account_id
+                  valueNumeric: 2002
+              - column:
+                  name: amount
+                  valueNumeric: 600.00
+              - column:
+                  name: transaction_type
+                  value: TRANSFER
+              - column:
+                  name: status
+                  value: COMPLETED
+              - column:
+                  name: description
+                  value: Savings allocation
+        - insert:
+            tableName: transactions
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 3003
+              - column:
+                  name: source_account_id
+                  valueNumeric: 2001
+              - column:
+                  name: destination_account_id
+                  valueNumeric: 2003
+              - column:
+                  name: amount
+                  valueNumeric: 12500.00
+              - column:
+                  name: transaction_type
+                  value: TRANSFER
+              - column:
+                  name: status
+                  value: COMPLETED
+              - column:
+                  name: description
+                  value: Large transfer scenario
+        - insert:
+            tableName: transactions
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 3004
+              - column:
+                  name: source_account_id
+                  valueNumeric: 2003
+              - column:
+                  name: destination_account_id
+                  valueNumeric: 2001
+              - column:
+                  name: amount
+                  valueNumeric: 75.00
+              - column:
+                  name: transaction_type
+                  value: TRANSFER
+              - column:
+                  name: status
+                  value: COMPLETED
+              - column:
+                  name: description
+                  value: Return transfer
+
+        - insert:
+            tableName: fraud_flags
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 4001
+              - column:
+                  name: transaction_id
+                  valueNumeric: 3003
+              - column:
+                  name: flag_type
+                  value: HIGH_VALUE_TRANSFER
+              - column:
+                  name: reason
+                  value: Seeded high value transfer for risk review testing
+              - column:
+                  name: reviewed
+                  valueBoolean: false
+
+        - insert:
+            tableName: audit_logs
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 5001
+              - column:
+                  name: actor_user_id
+                  valueNumeric: 1001
+              - column:
+                  name: action
+                  value: SAMPLE_ACCOUNT_ACTIVITY
+              - column:
+                  name: entity_type
+                  value: ACCOUNT
+              - column:
+                  name: entity_id
+                  value: "2001"
+              - column:
+                  name: details
+                  value: Seed audit event created for local testing

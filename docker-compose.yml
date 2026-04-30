@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: minibank-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: minibank
+      MYSQL_USER: minibank
+      MYSQL_PASSWORD: minibank
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - minibank-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  minibank-mysql-data:
